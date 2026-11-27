@@ -1,0 +1,100 @@
+/* Colors */
+:root {
+    /* Indicator rail state colors */
+    --sv-rail-color-default: color-mix(in srgb, currentColor 16%, transparent);
+    --sv-rail-color-hover: color-mix(in srgb, currentColor 32%, transparent);
+    --sv-rail-color-active: var(--toolbarbutton-icon-fill);
+
+    /* Individual tab button colors */
+    --sv-bg-color-default: color-mix(in srgb, currentColor 5%, transparent);
+    --sv-bg-color-hover: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+tab-group[split-view-group] {
+    & > .tab-group-container {
+        /* Vertical layout */
+        flex-direction: column !important;
+        gap: 2px !important;
+
+        /* Reset the overall group background */
+        background: transparent !important;
+    }
+
+    /* Space between the tabs and the indicator rail */
+    padding-inline-start: 4px !important;
+
+    /* Extra margin between the tab group and other tabs */
+    margin-block: 2px !important;
+}
+
+/* Indicator line */
+tab-group[split-view-group] {
+    &::before {
+        content: "";
+        position: absolute;
+        inset-block: 5px;
+        inset-inline-start: 1px;
+        width: 2px;
+        border-radius: 2px;
+        background: var(--sv-rail-color-default);
+        pointer-events: none;
+        transition:
+            background 0.18s ease,
+            width 0.18s ease;
+    }
+
+    /* Indicator line hover state */
+    &:has(tab[split-view]:hover)::before {
+        background: var(--sv-rail-color-hover);
+    }
+
+    /* Indicator line active state */
+    &:has(tab[split-view][selected])::before {
+        background: var(--sv-rail-color-active);
+        width: 3px;
+    }
+}
+
+/* Individual tab styles */
+tab-group[split-view-group] tab {
+    /* Unselected background styles */
+    &:not([selected]) {
+        & .tab-background {
+            background-color: var(--sv-bg-color-default) !important;
+            transition: background-color 0.15s ease;
+        }
+
+        &:hover .tab-background {
+            background-color: var(--sv-bg-color-hover) !important;
+        }
+    }
+}
+
+/* Tab button styles sidebar is expanded */
+:root[zen-sidebar-expanded="true"]
+    tab-group[split-view-group]
+    .tab-group-container
+    > .tabbrowser-tab {
+    /**/
+    /* Extra padding */
+    & .tab-content {
+        padding: 8px 12px !important;
+    }
+
+    /* Close button styles */
+    &:not([pinned]:not([pending])) {
+        & .tab-close-button {
+            display: block !important;
+            visibility: collapse !important;
+        }
+
+        &:hover .tab-close-button {
+            visibility: visible !important;
+        }
+    }
+
+    /* Remove the separator line from horizontal layout */
+    &:not(:last-child)::after {
+        display: none !important;
+    }
+}
